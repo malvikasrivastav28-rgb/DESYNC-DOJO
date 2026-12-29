@@ -1,0 +1,292 @@
+@import "tailwindcss";
+
+:root {
+  /* Dark Blue-Hour Shinkai Palette (85% deep blue, 15% warm lantern gold) */
+  --dd-night: #0A1424;
+  --dd-glass-bg: rgba(19, 35, 61, 0.58);
+  --dd-surface-solid: #13233D;
+  --dd-raised: #1F3558;
+  --dd-moon-blue: #7FA3C8;
+  --dd-cloud: #E8EEF7;
+  --dd-gold: #F2C27B;
+  --dd-violet: #9C8FD1;
+
+  /* Functional Synchronization Palette */
+  --dd-sync: #65C99A;
+  --dd-lag: #F0C66A;
+  --dd-desync: #E56F76;
+
+  /* Active Theme Aliases */
+  --dd-bg: var(--dd-night);
+  --dd-surface: var(--dd-glass-bg);
+  --dd-border: rgba(127, 163, 200, 0.22);
+  --dd-text: var(--dd-cloud);
+  --dd-muted: var(--dd-moon-blue);
+}
+
+body {
+  background-color: var(--dd-bg);
+  color: var(--dd-text);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.font-editorial {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+}
+
+.font-mono,
+code,
+pre {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+body.mode-gamified {
+  background-color: #0A1424;
+  background-image: none;
+}
+
+/* Frosted blue-hour glass panel keeping real painted artwork visible beneath */
+.dd-glass {
+  background-color: rgba(19, 35, 61, 0.54);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(232, 238, 247, 0.14);
+  box-shadow: 0 18px 42px -24px rgba(4, 10, 22, 0.85);
+}
+
+/* Crisp anime game-UI frame: sharp corners + hairline border + 2px corner brackets */
+.dd-frame {
+  background-color: rgba(10, 20, 36, 0.58);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(232, 238, 247, 0.14);
+  border-radius: 2px;
+  background-image:
+    linear-gradient(#F2C27B, #F2C27B),
+    linear-gradient(#F2C27B, #F2C27B),
+    linear-gradient(#F2C27B, #F2C27B),
+    linear-gradient(#F2C27B, #F2C27B),
+    linear-gradient(#7FA3C8, #7FA3C8),
+    linear-gradient(#7FA3C8, #7FA3C8),
+    linear-gradient(#7FA3C8, #7FA3C8),
+    linear-gradient(#7FA3C8, #7FA3C8);
+  background-repeat: no-repeat;
+  background-size:
+    12px 2px, 2px 12px,
+    12px 2px, 2px 12px,
+    12px 2px, 2px 12px,
+    12px 2px, 2px 12px;
+  background-position:
+    left top, left top,
+    right bottom, right bottom,
+    right top, right top,
+    left bottom, left bottom;
+}
+
+.dd-frame-subtle {
+  background-color: rgba(10, 20, 36, 0.52);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(232, 238, 247, 0.14);
+  border-radius: 2px;
+}
+
+/* Chunky tactile 3D-press RPG buttons */
+.dd-btn-gold {
+  background-color: #F2C27B;
+  color: #0A1424;
+  border-bottom: 4px solid #b5843c;
+  transition: transform 90ms ease, background-color 140ms ease, border-bottom-width 90ms ease;
+}
+
+.dd-btn-gold:hover {
+  background-color: #f6d096;
+}
+
+.dd-btn-gold:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.dd-btn-emerald {
+  background-color: #65C99A;
+  color: #0A1424;
+  border-bottom: 4px solid #368863;
+  transition: transform 90ms ease, background-color 140ms ease, border-bottom-width 90ms ease;
+}
+
+.dd-btn-emerald:hover {
+  background-color: #7ad4aa;
+}
+
+.dd-btn-emerald:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+/* Faint film grain overlay */
+.dd-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+}
+
+/* Clean Pro Mode Global Override (`body.mode-pro`) */
+body.mode-pro {
+  --dd-bg: #0A1424;
+  --dd-surface: #13233D;
+  --dd-border: #1F3558;
+  --dd-text: #E8EEF7;
+  --dd-muted: #7FA3C8;
+  background-color: #0A1424 !important;
+  background-image: none !important;
+}
+
+body.mode-pro .gamified-only {
+  display: none !important;
+}
+
+/* Lightweight overlay motion ONLY on top of real painted art */
+@keyframes dd-pop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dd-quest-unlock {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dd-star-twinkle {
+  0%,
+  100% {
+    opacity: 0.18;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes dd-mote-float {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate3d(16px, -42px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes dd-dawn-reveal {
+  0% {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes dd-sync-sweep {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes dd-pin-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.dd-celebration-enter {
+  animation: dd-pop-in 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.dd-quest-unlock {
+  animation: dd-quest-unlock 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.dd-star-twinkle {
+  animation: dd-star-twinkle 4.5s ease-in-out infinite;
+}
+
+.dd-mote-float {
+  animation: dd-mote-float 12s ease-in-out infinite;
+}
+
+.dd-dawn-reveal {
+  animation: dd-dawn-reveal 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.dd-sync-sweep {
+  animation: dd-sync-sweep 950ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.dd-pin-pulse {
+  animation: dd-pin-pulse 2.4s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dd-celebration-enter,
+  .dd-quest-unlock,
+  .dd-star-twinkle,
+  .dd-mote-float,
+  .dd-dawn-reveal,
+  .dd-sync-sweep,
+  .dd-pin-pulse {
+    animation: none !important;
+  }
+}
+
+/* Guarantee zero arcade motion or glow survives inside Clean Pro Mode */
+body.mode-pro .dd-celebration-enter,
+body.mode-pro .dd-quest-unlock,
+body.mode-pro .dd-star-twinkle,
+body.mode-pro .dd-mote-float,
+body.mode-pro .dd-dawn-reveal,
+body.mode-pro .dd-sync-sweep,
+body.mode-pro .dd-pin-pulse {
+  animation: none !important;
+}
+
+body.mode-pro * {
+  box-shadow: none !important;
+}
+
+body.mode-pro .dd-btn-gold,
+body.mode-pro .dd-btn-emerald {
+  border-bottom-width: 1px !important;
+}
